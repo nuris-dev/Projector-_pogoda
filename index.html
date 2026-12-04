@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlgVglxBEFJaDS7qK_1uLzICVg1qOHkn0gGLaCfWPJ9nJOJuJ88IoHN4Bj&s=10" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогноз погоды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <aside class="side">
+      <h1>Погода</h1>
+
+      <div class="controls">
+        <input id="cityInput" placeholder="Город, например Bishkek" autocomplete="off" />
+        <button id="searchBtn" aria-label="Искать">Найти</button>
+      </div>
+      <div id="history" class="history"></div>
+
+      <div id="loader" class="hidden">Загрузка…</div>
+      <div id="error" class="error hidden"></div>
+
+      <div id="result" class="current hidden">
+        <h2 id="cityName"></h2>
+        <div class="temp"><span id="temperature"></span></div>
+        <div class="cond"><span id="weatherEmoji"></span> <span id="weatherText"></span></div>
+
+        <dl class="meta">
+          <div><dt>Ощущается</dt><dd id="feels"></dd></div>
+          <div><dt>Ветер</dt><dd><span id="wind"></span> м/с</dd></div>
+          <div><dt>Влажность</dt><dd><span id="humidity"></span>%</dd></div>
+          <div><dt>Пояс</dt><dd id="timezone"></dd></div>
+        </dl>
+        <div class="small">Обновлено: <span id="updated"></span></div>
+      </div>
+    </aside>
+
+    <section class="main" id="forecastWrap">
+      <h3>Прогноз на 5 дней</h3>
+      <div id="forecast" class="forecast"></div>
+      <footer class="footnote">
+        Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
